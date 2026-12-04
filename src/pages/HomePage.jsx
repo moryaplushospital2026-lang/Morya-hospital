@@ -141,8 +141,7 @@ export function HomePage() {
     site.description,
     {
       path: "/",
-      keywords:
-        "Morya Plus Hospital, Moryaplus Multi Speciality Hospital, multispeciality hospital in Kunjirwadi Pune, best hospital in Kunjirwadi, emergency hospital Kunjirwadi, ICU hospital Pune Solapur Highway, hospital near Loni Kalbhor, hospital near Uruli Kanchan, cashless hospital Kunjirwadi",
+      keywords: site.keywords,
       schema: faqSchema(faqs),
     },
   );

@@ -1,5 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import {
+  allDepartmentSeoKeywords,
+  getDepartmentSeoKeywords,
+  hospitalSeoKeywords,
+} from "../src/data/seo.js";
 
 const siteUrl = "https://moryaplushospital.com";
 const siteName = "Morya Plus Hospital";
@@ -35,6 +40,7 @@ const pageMeta = {
   "/departments": {
     title: `Medical Departments | ${siteName}`,
     description: `Explore medical departments and specialist services at ${siteName}.`,
+    keywords: allDepartmentSeoKeywords,
   },
   "/doctors": {
     title: `Doctors | ${siteName}`,
@@ -78,6 +84,9 @@ function metadataFor(route) {
   return {
     title: `${name} Department | ${siteName}`,
     description: `Learn about ${name} services at ${siteName}.`,
+    keywords: route.startsWith("/departments/")
+      ? getDepartmentSeoKeywords(route.split("/").at(-1), name)
+      : hospitalSeoKeywords,
   };
 }
 
@@ -86,6 +95,10 @@ function replaceMeta(html, route, meta, robots = "index, follow, max-image-previ
   return html
     .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*("\s*\/?>)/, `$1${meta.description}$2`)
+    .replace(
+      /(<meta\s+name="keywords"\s+content=")[^"]*("\s*\/?>)/,
+      `$1${meta.keywords || hospitalSeoKeywords}$2`,
+    )
     .replace(/(<meta\s+name="robots"\s+content=")[^"]*("\s*\/?>)/, `$1${robots}$2`)
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*("\s*\/?>)/, `$1${canonical}$2`)
     .replace(/(<meta\s+property="og:title"\s+content=")[^"]*("\s*\/?>)/, `$1${meta.title}$2`)

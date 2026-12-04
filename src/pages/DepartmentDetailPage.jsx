@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { useAppointmentModal } from "@/components/site/appointmentModalState";
 import { PageBanner } from "@/components/site/PageBanner";
 import { departments, site } from "@/data/site";
+import { getDepartmentSeoKeywords } from "@/data/seo";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { mapDepartment, usePublicItem } from "@/services/content";
 import departmentBanner from "@/assets/optimized/hero-doctors.webp";
@@ -25,9 +26,7 @@ export function DepartmentDetailPage() {
     department ? department.summary : "The department page you are looking for could not be found.",
     {
       path: department ? `/departments/${department.slug}` : "/departments",
-      keywords: department
-        ? `${department.name} in Kunjirwadi, ${department.name} hospital Pune, ${department.name} near Pune Solapur Highway, Morya Plus Hospital ${department.name}, specialist hospital Kunjirwadi`
-        : undefined,
+      keywords: department ? getDepartmentSeoKeywords(department.slug, department.name) : undefined,
       noindex: !department && loaded,
       schema: department
         ? {

@@ -12,6 +12,7 @@ import {
   Siren,
   Stethoscope,
 } from "lucide-react";
+import { hospitalSeoKeywords } from "./seo";
 
 export const site = {
   name: "Moryaplus Multi Speciality Hospital",
@@ -19,8 +20,7 @@ export const site = {
   tagline: "Compassionate Healthcare, Advanced Treatment",
   description:
     "Morya Plus Multispeciality Hospital provides affordable, advanced, and patient-centered healthcare services in Kunjirwadi, Pune with 24/7 emergency care.",
-  keywords:
-    "Multispeciality Hospital in Kunjirwadi, Hospital in Pune Solapur Highway, Emergency Hospital Kunjirwadi, Morya Plus Hospital, Best Hospital in Kunjirwadi Pune",
+  keywords: hospitalSeoKeywords,
   phones: {
     reception: "+91 7517369292",
     receptionTel: "+917517369292",
