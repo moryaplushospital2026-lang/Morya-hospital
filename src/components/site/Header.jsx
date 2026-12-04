@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { CalendarCheck, Menu, X } from "lucide-react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import logo from "@/assets/logo/Morya.svg";
+import { Link, NavLink } from "react-router-dom";
+import logo from "@/assets/logo/logo-BNUvnPXD.png";
 import { nav, site } from "@/data/site";
-import { useAppointmentModal } from "./AppointmentModalContext";
+import { useAppointmentModal } from "./appointmentModalState";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
   const { openAppointment } = useAppointmentModal();
 
   useEffect(() => {
@@ -17,10 +16,6 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
 
   return (
     <header
@@ -62,6 +57,7 @@ export function Header() {
             <NavLink
               key={item.to}
               to={item.to}
+              onClick={() => setOpen(false)}
               end={item.to === "/"}
               className={({ isActive }) =>
                 isActive
@@ -85,6 +81,8 @@ export function Header() {
           <button
             type="button"
             aria-label="Toggle menu"
+            aria-controls="mobile-navigation"
+            aria-expanded={open}
             className="ml-1 inline-flex items-center justify-center rounded-md p-2 text-foreground hover:bg-muted lg:hidden"
             onClick={() => setOpen((value) => !value)}
           >
@@ -94,12 +92,13 @@ export function Header() {
       </div>
 
       {open ? (
-        <div className="border-t border-border bg-white lg:hidden">
+        <div id="mobile-navigation" className="border-t border-border bg-white lg:hidden">
           <div className="container-x grid gap-1 py-3">
             {nav.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
+                onClick={() => setOpen(false)}
                 end={item.to === "/"}
                 className={({ isActive }) =>
                   isActive
@@ -112,7 +111,10 @@ export function Header() {
             ))}
             <button
               type="button"
-              onClick={openAppointment}
+              onClick={() => {
+                setOpen(false);
+                openAppointment();
+              }}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-full gradient-brand px-4 py-3 text-sm font-semibold text-white"
             >
               <CalendarCheck className="h-4 w-4" /> Book Appointment

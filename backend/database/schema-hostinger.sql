@@ -6,7 +6,6 @@ CREATE TABLE IF NOT EXISTS admins (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
-
 CREATE TABLE IF NOT EXISTS blogs (
   id INT AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(220) NOT NULL,
@@ -82,13 +81,3 @@ CREATE TABLE IF NOT EXISTS insurance_partners (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-INSERT INTO admins (username, email, password_hash)
-VALUES (
-  'moryaplushospital2026',
-  'moryaplushospital2026@gmail.com',
-  '$2b$10$/ku9GJAzKkLOUwzaBzedKe70ILRgb2fPTDn3A90/y8h8HiXiX7N0y'
-)
-ON DUPLICATE KEY UPDATE
-  username = VALUES(username),
-  email = VALUES(email),
-  password_hash = VALUES(password_hash);

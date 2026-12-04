@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { query } from "../config/db.js";
 import { requireAdmin } from "../middleware/auth.js";
-import { upload, uploadedPath } from "../middleware/upload.js";
+import { upload, uploadedPath, validateUploadedImage } from "../middleware/upload.js";
 import {
   createItem,
   dashboardCounts,
@@ -67,6 +67,7 @@ resources.forEach((resource) => {
     `/admin/${resource}`,
     requireAdmin,
     upload.single("image"),
+    validateUploadedImage,
     ...resourceMiddleware(resource),
     async (req, res) => {
       const item = await createItem(resource, req.body, uploadedPath(req));
@@ -78,6 +79,7 @@ resources.forEach((resource) => {
     `/admin/${resource}/:id`,
     requireAdmin,
     upload.single("image"),
+    validateUploadedImage,
     ...resourceMiddleware(resource),
     async (req, res) => {
       await updateItem(resource, req.params.id, req.body, uploadedPath(req));

@@ -157,7 +157,7 @@ export const facilities = [
 
 export const doctors = [
   [
-    "Dr. Yajinesh Kidiyoor",
+    "Dr. Harshad Hon",
     "Consultant Physician",
     "MD Physician",
     "General Medicine",
@@ -165,15 +165,15 @@ export const doctors = [
     "Focused on physician-led care with diagnosis and treatment for general medical conditions.",
     image("doctor-1.jpg"),
   ],
-  [
-    "Dr. Swapnil Bagdure",
-    "Orthopaedic Consultant",
-    "MBBS, Ortho",
-    "Orthopaedics",
-    "",
-    "Provides orthopaedic consultation and treatment support for bone and joint conditions.",
-    image("doctor-2.jpg"),
-  ],
+  // [
+  //   "Dr. Swapnil Bagdure",
+  //   "Orthopaedic Consultant",
+  //   "MBBS, Ortho",
+  //   "Orthopaedics",
+  //   "",
+  //   "Provides orthopaedic consultation and treatment support for bone and joint conditions.",
+  //   image("doctor-2.jpg"),
+  // ],
   [
     "Dr. Pratik Memane",
     "Consultant Pediatrician",
@@ -184,7 +184,7 @@ export const doctors = [
     image("doctor-3.jpg"),
   ],
   [
-    "Dr. Rutuja Bagdure",
+    "Dr. Priyanka Memane",
     "Consultant Gynaecologist",
     "Gynaecologist",
     "Gynaecology",
@@ -202,7 +202,7 @@ export const doctors = [
     image("doctor-1.jpg"),
   ],
   [
-    "Dr. Mane",
+    "Dr. Vitthal Shendage",
     "Anesthesia Specialist",
     "Anesthesia",
     "Anesthesia",
@@ -211,7 +211,7 @@ export const doctors = [
     image("doctor-2.jpg"),
   ],
   [
-    "Dr. Gaurav Pawale",
+    "Dr. Aniita Gawali",
     "Consultant Gynecologist",
     "MBBS, DGO Gynecologist",
     "Gynaecology",
@@ -220,16 +220,7 @@ export const doctors = [
     image("doctor-3.jpg"),
   ],
   [
-    "Dr. Priyanka Memane",
-    "Consultant Gynecologist",
-    "MBBS, DGO",
-    "Gynaecology",
-    "",
-    "Provides women's healthcare consultation and ongoing support across routine gynec issues.",
-    image("doctor-4.jpg"),
-  ],
-  [
-    "Dr. Anup Bhebd",
+    "Dr. Anup Bhende",
     "Consultant Neurologist",
     "Neurologist",
     "Neurology",
@@ -422,7 +413,8 @@ async function main() {
   await conn.end();
 }
 
-const isDirectRun = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+const isDirectRun =
+  process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 
 if (isDirectRun) {
   main().catch((error) => {

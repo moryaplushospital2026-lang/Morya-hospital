@@ -24,30 +24,24 @@ export function usePublicList(path, fallback, mapper = (item) => item) {
 }
 
 export function usePublicItem(path, fallback, mapper = (item) => item) {
-  const [item, setItem] = useState(fallback);
-  const [loaded, setLoaded] = useState(false);
+  const [result, setResult] = useState({ item: fallback, loaded: false, path });
 
   useEffect(() => {
     let alive = true;
-    setItem(fallback);
-    setLoaded(false);
     api
       .get(path)
       .then((data) => {
-        if (alive) setItem(mapper(data));
+        if (alive) setResult({ item: mapper(data), loaded: true, path });
       })
       .catch(() => {
-        if (alive) setItem(fallback);
-      })
-      .finally(() => {
-        if (alive) setLoaded(true);
+        if (alive) setResult({ item: fallback, loaded: true, path });
       });
     return () => {
       alive = false;
     };
   }, [fallback, mapper, path]);
 
-  return [item, loaded];
+  return result.path === path ? [result.item, result.loaded] : [fallback, false];
 }
 
 export function mapDepartment(item) {

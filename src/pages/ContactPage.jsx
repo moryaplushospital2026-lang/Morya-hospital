@@ -122,16 +122,12 @@ function ContactCard({ icon: Icon, title, value, href, external = false, emergen
       rel={external ? "noreferrer" : undefined}
       className={`flex gap-4 rounded-2xl border border-border/70 bg-white p-5 shadow-card transition hover:shadow-soft ${
         isEmail ? "items-start" : "items-center"
-      } ${
-        emergency ? "ring-1 ring-emergency/30" : ""
-      }`}
+      } ${emergency ? "ring-1 ring-emergency/30" : ""}`}
     >
       <span
         className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
           isEmail ? "mt-0.5" : ""
-        } ${
-          emergency ? "bg-emergency text-white" : "gradient-brand text-white"
-        }`}
+        } ${emergency ? "bg-emergency text-white" : "gradient-brand text-white"}`}
       >
         <Icon className="h-6 w-6" />
       </span>

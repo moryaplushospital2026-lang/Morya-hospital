@@ -61,22 +61,50 @@ const sections = [
   ),
   upsert(
     "doctors",
-    ["name", "designation", "qualification", "specialization", "experience", "description", "photo", "status"],
-    doctors.map(([name, designation, qualification, specialization, experience, description, photo]) => [
-      name,
-      designation,
-      qualification,
-      specialization,
-      experience,
-      description,
-      photo,
-      "Active",
-    ]),
-    ["designation", "qualification", "specialization", "experience", "description", "photo", "status"],
+    [
+      "name",
+      "designation",
+      "qualification",
+      "specialization",
+      "experience",
+      "description",
+      "photo",
+      "status",
+    ],
+    doctors.map(
+      ([name, designation, qualification, specialization, experience, description, photo]) => [
+        name,
+        designation,
+        qualification,
+        specialization,
+        experience,
+        description,
+        photo,
+        "Active",
+      ],
+    ),
+    [
+      "designation",
+      "qualification",
+      "specialization",
+      "experience",
+      "description",
+      "photo",
+      "status",
+    ],
   ),
   upsert(
     "blogs",
-    ["slug", "title", "image", "short_description", "full_content", "meta_title", "meta_description", "status"],
+    [
+      "slug",
+      "title",
+      "image",
+      "short_description",
+      "full_content",
+      "meta_title",
+      "meta_description",
+      "status",
+    ],
     blogs.map(([slug, title, imagePath, shortDescription, metaDescription, content]) => [
       slug,
       title,
@@ -87,7 +115,15 @@ const sections = [
       metaDescription,
       "Active",
     ]),
-    ["title", "image", "short_description", "full_content", "meta_title", "meta_description", "status"],
+    [
+      "title",
+      "image",
+      "short_description",
+      "full_content",
+      "meta_title",
+      "meta_description",
+      "status",
+    ],
   ),
 ];
 
@@ -95,21 +131,15 @@ const galleryDir = path.resolve("backend/uploads/seed/gallery");
 const galleryRows = fs
   .readdirSync(galleryDir)
   .filter((file) => /\.(jpe?g|png|webp)$/i.test(file))
-  .map((fileName) => [
-    upload("gallery", fileName),
-    displayName(fileName),
-    "Hospital",
-    "Active",
-  ]);
+  .map((fileName) => [upload("gallery", fileName), displayName(fileName), "Hospital", "Active"]);
 
 if (galleryRows.length) {
   sections.push(
-    upsert(
-      "gallery",
-      ["image", "title", "category", "status"],
-      galleryRows,
-      ["title", "category", "status"],
-    ),
+    upsert("gallery", ["image", "title", "category", "status"], galleryRows, [
+      "title",
+      "category",
+      "status",
+    ]),
   );
 }
 

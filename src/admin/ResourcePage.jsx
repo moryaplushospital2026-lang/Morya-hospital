@@ -22,6 +22,7 @@ export function ResourcePage({ resource }) {
   const [departments, setDepartments] = useState([]);
 
   const load = useCallback(async () => {
+    await Promise.resolve();
     setLoading(true);
     try {
       setItems(await api.get(`/admin/${module.endpoint}`));
@@ -31,7 +32,8 @@ export function ResourcePage({ resource }) {
   }, [module.endpoint]);
 
   useEffect(() => {
-    load();
+    const timer = window.setTimeout(load, 0);
+    return () => window.clearTimeout(timer);
   }, [load, resource]);
 
   useEffect(() => {

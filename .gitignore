@@ -18,6 +18,9 @@ hostinger-zips
 *.local
 .env
 
+# Original camera footage (the optimized web video is tracked separately)
+src/assets/*.MP4
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

@@ -87,10 +87,10 @@ export function AboutPage() {
               Professional care built on compassion, trust, and clinical discipline
             </h2>
             <p className="mt-4 text-base leading-relaxed text-foreground/80">
-              {site.shortName} provides patient-centered healthcare with a strong focus on
-              accuracy, safety, and affordability. Our goal is to make dependable medical care
-              available close to home through experienced doctors, modern facilities, and a service
-              culture that puts patients first.
+              {site.shortName} provides patient-centered healthcare with a strong focus on accuracy,
+              safety, and affordability. Our goal is to make dependable medical care available close
+              to home through experienced doctors, modern facilities, and a service culture that
+              puts patients first.
             </p>
 
             <ul className="mt-5 grid gap-2.5">
@@ -193,23 +193,23 @@ export function AboutPage() {
               Compassion. Safety. Excellence.
             </h3>
             <ul className="mt-6 space-y-3 text-sm text-foreground/75">
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
-                  Quality healthcare services with compassion.
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
-                  Ensure patient safety and satisfaction.
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
-                  Advanced diagnostic and treatment facilities.
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
-                  Build a healthier community through preventive care.
-                </li>
-              </ul>
+              <li className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                Quality healthcare services with compassion.
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                Ensure patient safety and satisfaction.
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                Advanced diagnostic and treatment facilities.
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                Build a healthier community through preventive care.
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -235,8 +235,8 @@ export function AboutPage() {
             Reliable hospital care with a strong local reputation
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Every service is designed to make care faster to access, easier to understand, and
-            more reassuring for patients and their families.
+            Every service is designed to make care faster to access, easier to understand, and more
+            reassuring for patients and their families.
           </p>
         </div>
 
@@ -267,8 +267,8 @@ export function AboutPage() {
                 Speak with our team and plan your care with confidence
               </h2>
               <p className="mt-4 max-w-2xl text-white/90">
-                Whether you need a consultation, treatment guidance, or emergency support, our
-                team is ready to help you choose the right next step.
+                Whether you need a consultation, treatment guidance, or emergency support, our team
+                is ready to help you choose the right next step.
               </p>
             </div>
 

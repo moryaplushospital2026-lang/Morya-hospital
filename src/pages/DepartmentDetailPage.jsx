@@ -1,6 +1,6 @@
 import { CalendarCheck, CheckCircle2, Phone, Siren } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { useAppointmentModal } from "@/components/site/AppointmentModalContext";
+import { useAppointmentModal } from "@/components/site/appointmentModalState";
 import { PageBanner } from "@/components/site/PageBanner";
 import { departments, site } from "@/data/site";
 import { usePageMeta } from "@/lib/usePageMeta";
@@ -80,7 +80,6 @@ export function DepartmentDetailPage() {
               ))}
             </ul>
           </div>
-
         </div>
 
         <aside className="space-y-5">

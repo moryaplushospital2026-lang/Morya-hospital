@@ -23,7 +23,8 @@ export function getAbsoluteUrl(path = "/") {
 
 function ensureMeta(attribute, key, content) {
   const selector = `meta[${attribute}="${key}"]`;
-  const element = document.querySelector(selector) || document.head.appendChild(document.createElement("meta"));
+  const element =
+    document.querySelector(selector) || document.head.appendChild(document.createElement("meta"));
 
   element.setAttribute(attribute, key);
   element.setAttribute("content", content);
@@ -122,7 +123,9 @@ export function usePageMeta(title, description, options = {}) {
   const keywords = options.keywords || defaultKeywords;
   const pageDescription = description || site.description;
   const pageType = options.type || "website";
-  const imageUrl = options.image ? getAbsoluteUrl(options.image) : `${siteUrl}/favicon.svg`;
+  const imageUrl = options.image
+    ? getAbsoluteUrl(options.image)
+    : `${siteUrl}/content/images/hero-hospital.jpg`;
   const robots = options.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
   const schemaItems = Array.isArray(options.schema)
     ? options.schema

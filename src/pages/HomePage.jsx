@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CalendarCheck,
   CheckCircle2,
@@ -10,7 +10,9 @@ import {
   MapPin,
   MessageSquare,
   Minus,
+  Pause,
   Phone,
+  Play,
   Plus,
   Quote,
   Search,
@@ -18,7 +20,7 @@ import {
   Star,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useAppointmentModal } from "@/components/site/AppointmentModalContext";
+import { useAppointmentModal } from "@/components/site/appointmentModalState";
 import { Counter } from "@/components/site/Counter";
 import { insuranceLogos } from "@/data/insuranceLogos";
 import {
@@ -47,6 +49,7 @@ import facilityPharmacy from "@/assets/images/facility-pharmacy.jpg";
 import facilityReception from "@/assets/images/facility-reception.jpg";
 import facilityRoom from "@/assets/images/facility-room.jpg";
 import heroDoctors from "@/assets/optimized/hero-doctors.webp";
+import homeBannerVideo from "@/assets/optimized/home-banner-video.mp4";
 import heroEmergency from "@/assets/images/hero-emergency.jpg";
 import heroHospital from "@/assets/optimized/moryahplushospital.webp";
 
@@ -70,6 +73,14 @@ const doctorImages = {
 };
 
 const slides = [
+  {
+    video: homeBannerVideo,
+    poster: heroHospital,
+    duration: 20000,
+    eyebrow: "Inside Morya Plus",
+    title: "Modern Care, Close to Home",
+    text: "Take a look inside Morya Plus Multispeciality Hospital and the facilities supporting patients in Kunjirwadi and surrounding communities.",
+  },
   {
     img: heroHospital,
     imgClassName: "object-cover object-[72%_center]",
@@ -159,73 +170,118 @@ export function HomePage() {
 function Hero() {
   const { openAppointment } = useAppointmentModal();
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const videoRef = useRef(null);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % slides.length);
-    }, 6000);
-
-    return () => window.clearInterval(timer);
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);
+
+  useEffect(() => {
+    if (paused || prefersReducedMotion) return undefined;
+    const timer = window.setTimeout(() => {
+      setIndex((current) => (current + 1) % slides.length);
+    }, slides[index].duration || 6000);
+
+    return () => window.clearTimeout(timer);
+  }, [index, paused, prefersReducedMotion]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (paused || prefersReducedMotion) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
+  }, [index, paused, prefersReducedMotion]);
 
   return (
     <section className="relative h-[78vh] min-h-[560px] w-full overflow-hidden">
       <div className="absolute inset-0 transition-opacity duration-700">
-        <img
-          src={slides[index].img}
-          alt={slides[index].title}
-          className={`h-full w-full ${slides[index].imgClassName ?? "object-cover"}`}
-          loading={index === 0 ? "eager" : "lazy"}
-          fetchPriority={index === 0 ? "high" : "auto"}
-          decoding="async"
+        {slides[index].video ? (
+          <video
+            ref={videoRef}
+            src={slides[index].video}
+            poster={slides[index].poster}
+            className="h-full w-full object-cover"
+            aria-label={slides[index].title}
+            autoPlay={!paused && !prefersReducedMotion}
+            muted
+            playsInline
+            preload="metadata"
+          />
+        ) : (
+          <img
+            src={slides[index].img}
+            alt={slides[index].title}
+            className={`h-full w-full ${slides[index].imgClassName ?? "object-cover"}`}
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchPriority={index === 0 ? "high" : "auto"}
+            decoding="async"
+          />
+        )}
+        <div
+          className={
+            slides[index].video
+              ? "absolute inset-0 bg-black/10"
+              : "absolute inset-0 bg-gradient-to-r from-[oklch(0.2_0.05_250/.85)] via-[oklch(0.2_0.05_250/.55)] to-transparent"
+          }
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.2_0.05_250/.85)] via-[oklch(0.2_0.05_250/.55)] to-transparent" />
       </div>
 
-      <div className="container-x relative flex h-full items-center">
-        <div className="fade-up max-w-2xl text-white" key={slides[index].title}>
-          <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-medium uppercase tracking-wide backdrop-blur">
-            {slides[index].eyebrow}
-          </span>
-          <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] sm:text-5xl md:text-6xl">
-            {slides[index].title}
-          </h1>
-          <p className="mt-4 max-w-xl text-base text-white/90 md:text-lg">{slides[index].text}</p>
-          <p className="mt-5 text-sm font-medium uppercase tracking-wide text-white/80">
-            24/7 Emergency | ICU & Ambulance | Expert Doctors | Cashless Support
-          </p>
+      {!slides[index].video ? (
+        <div className="container-x relative flex h-full items-center">
+          <div className="fade-up max-w-2xl text-white" key={slides[index].title}>
+            <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-medium uppercase tracking-wide backdrop-blur">
+              {slides[index].eyebrow}
+            </span>
+            <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] sm:text-5xl md:text-6xl">
+              {slides[index].title}
+            </h1>
+            <p className="mt-4 max-w-xl text-base text-white/90 md:text-lg">{slides[index].text}</p>
+            <p className="mt-5 text-sm font-medium uppercase tracking-wide text-white/80">
+              24/7 Emergency | ICU & Ambulance | Expert Doctors | Cashless Support
+            </p>
 
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href={`tel:${site.phones.receptionTel}`}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-brand shadow-soft transition hover:scale-[1.02]"
-            >
-              <Phone className="h-4 w-4" /> Call Now
-            </a>
-            <a
-              href={`tel:${site.phones.emergencyTel}`}
-              className="inline-flex items-center gap-2 rounded-full bg-emergency px-5 py-3 font-semibold text-white shadow-soft transition hover:scale-[1.02]"
-            >
-              <Siren className="h-4 w-4 animate-pulse" /> Emergency
-            </a>
-            <button
-              type="button"
-              onClick={openAppointment}
-              className="inline-flex items-center gap-2 rounded-full gradient-brand px-5 py-3 font-semibold text-white shadow-soft transition hover:scale-[1.02]"
-            >
-              <CalendarCheck className="h-4 w-4" /> Book Appointment
-            </button>
-            <a
-              href={site.maps.profile}
-              target="_blank"
-              rel="noreferrer"
-              className="glass inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-white/20"
-            >
-              <MapPin className="h-4 w-4" /> Get Directions
-            </a>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href={`tel:${site.phones.receptionTel}`}
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-brand shadow-soft transition hover:scale-[1.02]"
+              >
+                <Phone className="h-4 w-4" /> Call Now
+              </a>
+              <a
+                href={`tel:${site.phones.emergencyTel}`}
+                className="inline-flex items-center gap-2 rounded-full bg-emergency px-5 py-3 font-semibold text-white shadow-soft transition hover:scale-[1.02]"
+              >
+                <Siren className="h-4 w-4 animate-pulse" /> Emergency
+              </a>
+              <button
+                type="button"
+                onClick={openAppointment}
+                className="inline-flex items-center gap-2 rounded-full gradient-brand px-5 py-3 font-semibold text-white shadow-soft transition hover:scale-[1.02]"
+              >
+                <CalendarCheck className="h-4 w-4" /> Book Appointment
+              </button>
+              <a
+                href={site.maps.profile}
+                target="_blank"
+                rel="noreferrer"
+                className="glass inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-white/20"
+              >
+                <MapPin className="h-4 w-4" /> Get Directions
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      ) : null}
 
       <button
         type="button"
@@ -243,7 +299,7 @@ function Hero() {
       >
         <ChevronRight className="h-5 w-5" />
       </button>
-      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">
+      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2">
         {slides.map((slide, slideIndex) => (
           <button
             key={slide.title}
@@ -255,6 +311,14 @@ function Hero() {
             }`}
           />
         ))}
+        <button
+          type="button"
+          onClick={() => setPaused((value) => !value)}
+          aria-label={paused ? "Resume automatic slides" : "Pause automatic slides"}
+          className="ml-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur hover:bg-white/30"
+        >
+          {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+        </button>
       </div>
     </section>
   );
@@ -539,7 +603,7 @@ function DoctorsSpotlightSection({ doctors, onOpenAppointment }) {
           desc="Our experienced consultants are dedicated to accurate diagnosis, ethical treatment, and compassionate patient care."
           center
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {doctors.slice(0, 4).map((doctor) => (
             <article
               key={doctor.name}

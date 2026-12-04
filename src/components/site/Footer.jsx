@@ -1,6 +1,6 @@
 import { Clock, Instagram, Mail, MapPin, Phone, Siren } from "lucide-react";
 import { Link } from "react-router-dom";
-import logo from "@/assets/logo/Morya.svg";
+import logo from "@/assets/logo/logo-BNUvnPXD.png";
 import { departments, nav, site } from "@/data/site";
 
 export function Footer() {
@@ -44,6 +44,11 @@ export function Footer() {
             <li>
               <Link to="/blog" className="text-white/70 hover:text-white">
                 Blog
+              </Link>
+            </li>
+            <li>
+              <Link to="/privacy" className="text-white/70 hover:text-white">
+                Privacy Notice
               </Link>
             </li>
           </ul>
@@ -125,7 +130,9 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-center text-xs text-white/60 sm:flex-row sm:text-left">
-          <span>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+          <span>
+            &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+          </span>
           <a
             href="https://webakoof.com"
             target="_blank"

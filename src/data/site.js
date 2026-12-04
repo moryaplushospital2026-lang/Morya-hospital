@@ -229,13 +229,7 @@ export const departments = [
       "Spine & Nerve Disorder Management",
       "Neuro Surgery Consultation",
     ],
-    conditions: [
-      "Stroke",
-      "Seizures",
-      "Head Injury",
-      "Spine Disorders",
-      "Neuropathy",
-    ],
+    conditions: ["Stroke", "Seizures", "Head Injury", "Spine Disorders", "Neuropathy"],
   },
   {
     slug: "urology-nephrology",
@@ -333,13 +327,13 @@ export const doctors = [
     img: "doctor-harshad-hon",
     bio: "Focused on physician-led care with diagnosis and treatment for general medical conditions.",
   },
-  {
-    name: "Dr. Swapnil Bagdure",
-    specialty: "MBBS, Ortho",
-    role: "Orthopaedic Consultant",
-    img: "doctor-swapnil-bagdure",
-    bio: "Provides orthopaedic consultation and treatment support for bone and joint conditions.",
-  },
+  // {
+  //   name: "Dr. Swapnil Bagdure",
+  //   specialty: "MBBS, Ortho",
+  //   role: "Orthopaedic Consultant",
+  //   img: "doctor-swapnil-bagdure",
+  //   bio: "Provides orthopaedic consultation and treatment support for bone and joint conditions.",
+  // },
   {
     name: "Dr. Pratik Memane",
     specialty: "MBBS, Pediatrician",
@@ -358,8 +352,8 @@ export const doctors = [
     name: "Dr. Ameya Thakur",
     specialty: "Lap. Surgeon",
     role: "Laparoscopic Surgeon",
-    img: null,
-    bio: "",
+    img: "doctor-1",
+    bio: "Offers minimally invasive surgical care with a focus on safe and effective recovery.",
   },
   {
     name: "Dr. Vitthal Shendage",

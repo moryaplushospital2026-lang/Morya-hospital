@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { ScrollToTop } from "@/components/site/ScrollToTop";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { AppErrorBoundary } from "@/components/site/AppErrorBoundary";
 
 const AdminLayout = lazy(() =>
   import("@/admin/AdminLayout").then((module) => ({ default: module.AdminLayout })),
@@ -23,6 +24,9 @@ const ResourcePage = lazy(() =>
 );
 const AboutPage = lazy(() =>
   import("@/pages/AboutPage").then((module) => ({ default: module.AboutPage })),
+);
+const AppointmentPage = lazy(() =>
+  import("@/pages/AppointmentPage").then((module) => ({ default: module.AppointmentPage })),
 );
 const BlogDetailPage = lazy(() =>
   import("@/pages/BlogDetailPage").then((module) => ({ default: module.BlogDetailPage })),
@@ -61,12 +65,25 @@ const InsurancePartnersPage = lazy(() =>
 const NotFoundPage = lazy(() =>
   import("@/pages/NotFoundPage").then((module) => ({ default: module.NotFoundPage })),
 );
+const PrivacyPage = lazy(() =>
+  import("@/pages/PrivacyPage").then((module) => ({ default: module.PrivacyPage })),
+);
 
 export default function App() {
   return (
-    <>
+    <AppErrorBoundary>
       <ScrollToTop />
-      <Suspense fallback={null}>
+      <Suspense
+        fallback={
+          <div
+            className="flex min-h-[50vh] items-center justify-center"
+            role="status"
+            aria-live="polite"
+          >
+            <span className="text-sm font-medium text-muted-foreground">Loading page…</span>
+          </div>
+        }
+      >
         <Routes>
           <Route path="/morya_plus_the_admin_access_mp/login" element={<LoginPage />} />
           <Route
@@ -96,7 +113,7 @@ export default function App() {
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/blog" element={<BlogPage />} />
                   <Route path="/blog/:slug" element={<BlogDetailPage />} />
-                  <Route path="/appointment" element={<HomePage />} />
+                  <Route path="/appointment" element={<AppointmentPage />} />
                   <Route path="/departments" element={<DepartmentsPage />} />
                   <Route path="/departments/:slug" element={<DepartmentDetailPage />} />
                   <Route path="/facilities" element={<FacilitiesPage />} />
@@ -104,6 +121,7 @@ export default function App() {
                   <Route path="/gallery" element={<GalleryPage />} />
                   <Route path="/insurance-partners" element={<InsurancePartnersPage />} />
                   <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/privacy" element={<PrivacyPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </SiteLayout>
@@ -111,6 +129,6 @@ export default function App() {
           />
         </Routes>
       </Suspense>
-    </>
+    </AppErrorBoundary>
   );
 }

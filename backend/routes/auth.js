@@ -1,20 +1,30 @@
 import bcrypt from "bcryptjs";
+import { rateLimit } from "express-rate-limit";
 import jwt from "jsonwebtoken";
 import { Router } from "express";
 import { query } from "../config/db.js";
+import { getJwtSecret } from "../config/security.js";
 import { requireAdmin } from "../middleware/auth.js";
 
 const router = Router();
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { message: "Too many login attempts. Please try again in 15 minutes." },
+});
 
 function signAdminToken(admin) {
-  return jwt.sign(
-    { id: admin.id, email: admin.email, username: admin.username },
-    process.env.JWT_SECRET || "dev_secret",
-    { expiresIn: "8h" },
-  );
+  return jwt.sign({ id: admin.id, email: admin.email, username: admin.username }, getJwtSecret(), {
+    algorithm: "HS256",
+    audience: "morya-plus-cms",
+    expiresIn: "8h",
+    issuer: "morya-plus-admin",
+  });
 }
 
-router.post("/login", async (req, res) => {
+router.post("/login", loginLimiter, async (req, res) => {
   const { email, username, password } = req.body;
   const login = email || username;
 
@@ -52,7 +62,9 @@ router.get("/me", requireAdmin, async (req, res) => {
 
 router.post("/account", requireAdmin, async (req, res) => {
   const username = String(req.body.username || "").trim();
-  const email = String(req.body.email || "").trim().toLowerCase();
+  const email = String(req.body.email || "")
+    .trim()
+    .toLowerCase();
 
   if (!username || !email) {
     return res.status(400).json({ message: "Username and email are required" });

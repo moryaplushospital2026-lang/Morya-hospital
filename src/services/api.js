@@ -1,5 +1,5 @@
 function normalizeApiBase(value) {
-  const base = (value || "http://localhost:5001/api").replace(/\/+$/, "");
+  const base = (value || "/api").replace(/\/+$/, "");
   return base.endsWith("/api") ? base : `${base}/api`;
 }
 

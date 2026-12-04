@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import { AppointmentModal } from "./AppointmentModal";
 import { AppointmentModalProvider } from "./AppointmentModalContext";
 import { Footer } from "./Footer";
@@ -8,16 +7,6 @@ import { WhatsAppButton } from "./WhatsAppButton";
 
 export function SiteLayout({ children }) {
   const [appointmentOpen, setAppointmentOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (location.pathname === "/appointment") {
-      setAppointmentOpen(true);
-      navigate("/", { replace: true });
-    }
-  }, [location.pathname, navigate]);
-
   return (
     <AppointmentModalProvider
       value={{

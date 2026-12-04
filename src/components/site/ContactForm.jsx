@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useId, useState } from "react";
+import { Link } from "react-router-dom";
 import { buildWhatsAppUrl } from "@/lib/contact";
 import { departments, site } from "@/data/site";
 
-const WEB3FORMS_ACCESS_KEY =
-  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "99193bb2-a5d0-4b56-8083-ffe606f2d16f";
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "";
 
 const initialState = {
   name: "",
@@ -11,12 +11,10 @@ const initialState = {
   email: "",
   department: "",
   message: "",
+  consent: false,
 };
 
-export function ContactForm({
-  submitLabel = "Submit Form",
-  whatsappLabel = "Send on WhatsApp",
-}) {
+export function ContactForm({ submitLabel = "Submit Form", whatsappLabel = "Send on WhatsApp" }) {
   const [formData, setFormData] = useState(initialState);
   const [status, setStatus] = useState("idle");
   const [successMessage, setSuccessMessage] = useState({
@@ -24,23 +22,11 @@ export function ContactForm({
     text: "Thank you for contacting us. Our hospital team will get back to you soon.",
   });
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-
-    if (params.get("submitted") === "true") {
-      setSuccessMessage({
-        title: "Message sent!",
-        text: "Thank you for contacting us. Our hospital team will get back to you soon.",
-      });
-      setStatus("ok");
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
-  }, []);
+  const formId = useId();
 
   const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormData((current) => ({ ...current, [name]: value }));
+    const { checked, name, type, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: type === "checkbox" ? checked : value }));
   };
 
   const validateForm = () => {
@@ -50,7 +36,12 @@ export function ContactForm({
       return false;
     }
 
-    if (!formData.name.trim() || !formData.department || !formData.message.trim()) {
+    if (
+      !formData.name.trim() ||
+      !formData.department ||
+      !formData.message.trim() ||
+      !formData.consent
+    ) {
       setStatus("error");
       setError("Please fill in the required fields.");
       return false;
@@ -82,14 +73,41 @@ export function ContactForm({
     setFormData(initialState);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setStatus("error");
+      setError("Email enquiries are temporarily unavailable. Please use WhatsApp or call us.");
+      return;
+    }
+
     if (!validateForm()) {
-      event.preventDefault();
       return;
     }
 
     setStatus("loading");
     setError("");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: new FormData(event.currentTarget),
+        headers: { Accept: "application/json" },
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "The message could not be sent.");
+      }
+
+      setSuccessMessage({
+        title: "Message sent!",
+        text: "Thank you for contacting us. Our hospital team will get back to you soon.",
+      });
+      setStatus("ok");
+      setFormData(initialState);
+    } catch (submitError) {
+      setStatus("error");
+      setError(submitError.message || "The message could not be sent. Please call the hospital.");
+    }
   };
 
   if (status === "ok") {
@@ -122,10 +140,10 @@ export function ContactForm({
       <input type="hidden" name="subject" value={`New contact enquiry from ${site.shortName}`} />
       <input type="hidden" name="from_name" value={site.shortName} />
       <input type="checkbox" name="botcheck" className="hidden" tabIndex="-1" autoComplete="off" />
-      <input type="hidden" name="redirect" value="https://moryaplushospital.com/contact?submitted=true" />
       <div className="grid gap-4 sm:grid-cols-2">
         <Input
           label="Full Name"
+          id={`${formId}-name`}
           name="name"
           value={formData.name}
           onChange={handleChange}
@@ -133,6 +151,7 @@ export function ContactForm({
         />
         <Input
           label="Phone Number"
+          id={`${formId}-phone`}
           name="phone"
           type="tel"
           value={formData.phone}
@@ -142,14 +161,18 @@ export function ContactForm({
       </div>
       <Input
         label="Email"
+        id={`${formId}-email`}
         name="email"
         type="email"
         value={formData.email}
         onChange={handleChange}
       />
       <div>
-        <label className="text-sm font-medium text-foreground/80">Department</label>
+        <label htmlFor={`${formId}-department`} className="text-sm font-medium text-foreground/80">
+          Department
+        </label>
         <select
+          id={`${formId}-department`}
           name="department"
           value={formData.department}
           onChange={handleChange}
@@ -165,8 +188,11 @@ export function ContactForm({
         </select>
       </div>
       <div>
-        <label className="text-sm font-medium text-foreground/80">Message</label>
+        <label htmlFor={`${formId}-message`} className="text-sm font-medium text-foreground/80">
+          Message
+        </label>
         <textarea
+          id={`${formId}-message`}
           name="message"
           rows={4}
           value={formData.message}
@@ -176,15 +202,45 @@ export function ContactForm({
           className="mt-1 w-full rounded-lg border border-input bg-white px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand"
         />
       </div>
-      {error ? <p className="text-sm text-emergency">{error}</p> : null}
+      <label className="flex items-start gap-3 rounded-xl bg-muted p-3 text-sm text-foreground/80">
+        <input
+          type="checkbox"
+          name="consent"
+          checked={formData.consent}
+          onChange={handleChange}
+          required
+          className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand)]"
+        />
+        <span>
+          I consent to these details being processed by Web3Forms or WhatsApp, depending on the
+          option I choose, and have read the{" "}
+          <Link to="/privacy" className="font-semibold text-brand underline">
+            privacy notice
+          </Link>
+          .
+        </span>
+      </label>
+      <p className="text-xs text-muted-foreground">
+        Do not include medical records or use this form for emergencies. Call{" "}
+        {site.phones.emergency} for urgent care.
+      </p>
+      {error ? (
+        <p role="alert" className="text-sm text-emergency">
+          {error}
+        </p>
+      ) : null}
       <div className="grid gap-3 sm:grid-cols-2">
         <button
           type="submit"
           value="email"
-          disabled={status === "loading"}
+          disabled={status === "loading" || !WEB3FORMS_ACCESS_KEY}
           className="rounded-full gradient-brand py-3 font-semibold text-white shadow-soft transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70"
         >
-          {status === "loading" ? "Submitting..." : submitLabel}
+          {status === "loading"
+            ? "Submitting..."
+            : WEB3FORMS_ACCESS_KEY
+              ? submitLabel
+              : "Email form unavailable"}
         </button>
         <button
           type="button"
@@ -199,11 +255,14 @@ export function ContactForm({
   );
 }
 
-function Input({ label, ...props }) {
+function Input({ id, label, ...props }) {
   return (
     <div>
-      <label className="text-sm font-medium text-foreground/80">{label}</label>
+      <label htmlFor={id} className="text-sm font-medium text-foreground/80">
+        {label}
+      </label>
       <input
+        id={id}
         {...props}
         className="mt-1 w-full rounded-lg border border-input bg-white px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand"
       />

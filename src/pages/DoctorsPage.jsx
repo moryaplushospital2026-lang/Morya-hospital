@@ -53,7 +53,7 @@ export function DoctorsPage() {
         crumbs={[{ label: "Doctors" }]}
       />
       <section className="container-x py-16">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {doctors.map((doctor) => (
             <article
               key={doctor.name}

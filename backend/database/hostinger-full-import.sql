@@ -82,17 +82,6 @@ CREATE TABLE IF NOT EXISTS insurance_partners (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-INSERT INTO admins (username, email, password_hash)
-VALUES (
-  'moryaplushospital2026',
-  'moryaplushospital2026@gmail.com',
-  '$2b$10$/ku9GJAzKkLOUwzaBzedKe70ILRgb2fPTDn3A90/y8h8HiXiX7N0y'
-)
-ON DUPLICATE KEY UPDATE
-  username = VALUES(username),
-  email = VALUES(email),
-  password_hash = VALUES(password_hash);
-
 SET FOREIGN_KEY_CHECKS = 0;
 DELETE FROM gallery;
 DELETE FROM insurance_partners;
@@ -130,15 +119,13 @@ ON DUPLICATE KEY UPDATE image = VALUES(image), description = VALUES(description)
 
 
 INSERT INTO doctors (name, designation, qualification, specialization, experience, description, photo, status) VALUES
-('Dr. Yajinesh Kidiyoor', 'Consultant Physician', 'MD Physician', 'General Medicine', NULL, 'Focused on physician-led care with diagnosis and treatment for general medical conditions.', '/uploads/seed/images/doctor-1.jpg', 'Active'),
-('Dr. Swapnil Bagdure', 'Orthopaedic Consultant', 'MBBS, Ortho', 'Orthopaedics', NULL, 'Provides orthopaedic consultation and treatment support for bone and joint conditions.', '/uploads/seed/images/doctor-2.jpg', 'Active'),
+('Dr. Harshad Hon', 'Consultant Physician', 'MD Physician', 'General Medicine', NULL, 'Focused on physician-led care with diagnosis and treatment for general medical conditions.', '/uploads/seed/images/doctor-1.jpg', 'Active'),
 ('Dr. Pratik Memane', 'Consultant Pediatrician', 'MBBS, Pediatrician', 'Paediatrics', NULL, 'Dedicated to child health, routine paediatric care, and age-specific medical guidance.', '/uploads/seed/images/doctor-3.jpg', 'Active'),
-('Dr. Rutuja Bagdure', 'Consultant Gynaecologist', 'Gynaecologist', 'Gynaecology', NULL, 'Supports women''s health with gynaecology consultation and treatment planning.', '/uploads/seed/images/doctor-4.jpg', 'Active'),
+('Dr. Priyanka Memane', 'Consultant Gynaecologist', 'Gynaecologist', 'Gynaecology', NULL, 'Supports women''s health with gynaecology consultation and treatment planning.', '/uploads/seed/images/doctor-4.jpg', 'Active'),
 ('Dr. Ameya Thakur', 'Laparoscopic Surgeon', 'Lap. Surgeon', 'General Surgery', NULL, 'Offers minimally invasive surgical care with a focus on safe and effective recovery.', '/uploads/seed/images/doctor-1.jpg', 'Active'),
-('Dr. Mane', 'Anesthesia Specialist', 'Anesthesia', 'Anesthesia', NULL, 'Provides perioperative anesthesia care with attention to patient safety and comfort.', '/uploads/seed/images/doctor-2.jpg', 'Active'),
-('Dr. Gaurav Pawale', 'Consultant Gynecologist', 'MBBS, DGO Gynecologist', 'Gynaecology', NULL, 'Experienced in obstetric and gynecological consultation with a patient-focused approach.', '/uploads/seed/images/doctor-3.jpg', 'Active'),
-('Dr. Priyanka Memane', 'Consultant Gynecologist', 'MBBS, DGO', 'Gynaecology', NULL, 'Provides women''s healthcare consultation and ongoing support across routine gynec issues.', '/uploads/seed/images/doctor-4.jpg', 'Active'),
-('Dr. Anup Bhebd', 'Consultant Neurologist', 'Neurologist', 'Neurology', NULL, 'Evaluates and treats neurological conditions with careful diagnosis and clinical guidance.', '/uploads/seed/images/doctor-1.jpg', 'Active'),
+('Dr. Vitthal Shendage', 'Anesthesia Specialist', 'Anesthesia', 'Anesthesia', NULL, 'Provides perioperative anesthesia care with attention to patient safety and comfort.', '/uploads/seed/images/doctor-2.jpg', 'Active'),
+('Dr. Aniita Gawali', 'Consultant Gynecologist', 'MBBS, DGO Gynecologist', 'Gynaecology', NULL, 'Experienced in obstetric and gynecological consultation with a patient-focused approach.', '/uploads/seed/images/doctor-3.jpg', 'Active'),
+('Dr. Anup Bhende', 'Consultant Neurologist', 'Neurologist', 'Neurology', NULL, 'Evaluates and treats neurological conditions with careful diagnosis and clinical guidance.', '/uploads/seed/images/doctor-1.jpg', 'Active'),
 ('Dr. Mangesh Gaikwad', 'Consultant Cardiologist', 'Cardioligist', 'Cardiology', NULL, 'Provides heart health consultation, assessment, and treatment recommendations.', '/uploads/seed/images/doctor-3.jpg', 'Active')
 ON DUPLICATE KEY UPDATE designation = VALUES(designation), qualification = VALUES(qualification), specialization = VALUES(specialization), experience = VALUES(experience), description = VALUES(description), photo = VALUES(photo), status = VALUES(status);
 

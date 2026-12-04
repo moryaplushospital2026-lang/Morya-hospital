@@ -84,13 +84,6 @@ CREATE TABLE IF NOT EXISTS insurance_partners (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-INSERT INTO admins (username, email, password_hash)
-VALUES ('moryaplushospital2026@gmail.com', 'moryaplushospital2026@gmail.com', '$2b$10$wKm3Vh2LxRI3MonFinUd6uVMlyl6HPsnAGWZJmAWAMoTdmUP74Zjq')
-ON DUPLICATE KEY UPDATE
-  username = VALUES(username),
-  email = VALUES(email),
-  password_hash = VALUES(password_hash);
-
 INSERT INTO departments (name, slug, short_description, full_content, facilities, status) VALUES
 ('General Medicine', 'general-medicine', 'Comprehensive medical care for adults', 'Diagnosis, treatment, and prevention for adult illnesses including diabetes, hypertension, infections, thyroid concerns, and preventive care.', 'OPD consultations, chronic disease care, preventive screenings', 'Active'),
 ('Emergency Care & Trauma Center', 'emergency-care', '24/7 emergency response and trauma support', 'Round-the-clock emergency response with rapid triage, trauma stabilization, critical care backup, and immediate diagnostics.', 'Casualty, trauma bay, ambulance support, ICU backup', 'Active'),
