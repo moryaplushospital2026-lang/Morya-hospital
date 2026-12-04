@@ -1,0 +1,1 @@
+import{O as e,r as t}from"./index-DB4ldtyk.js";var n=t();function r({children:t}){return localStorage.getItem(`morya_admin_token`)?t:(0,n.jsx)(e,{to:`/morya_plus_the_admin_access_mp/login`,replace:!0})}export{r as ProtectedRoute};
