@@ -1,0 +1,1 @@
+var e=`/assets/doctor-1-BhA_8E_1.jpg`,t=`/assets/doctor-2-B1EuU5fZ.jpg`,n=`/assets/doctor-3-iovfG4Y5.jpg`,r=`/assets/doctor-4-CpR2CT67.jpg`,i=`/assets/Dr.%20Harshad%20Hon-CCIe6tRF.webp`,a=`/assets/Pratik%20memane-BIHW570v.webp`,o=`/assets/Swapnil-bagdure-Csgk5DqW.webp`;export{n as a,r as i,a as n,t as o,i as r,e as s,o as t};

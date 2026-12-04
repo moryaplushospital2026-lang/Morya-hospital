@@ -1,0 +1,1 @@
+var e=`/assets/hero-hospital-DlDLVu0v.jpg`;export{e as t};

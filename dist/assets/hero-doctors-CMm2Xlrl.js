@@ -1,0 +1,1 @@
+var e=`/assets/hero-doctors-A6yPkSDf.webp`;export{e as t};
