@@ -158,9 +158,9 @@ export const facilities = [
 export const doctors = [
   [
     "Dr. Harshad Hon",
-    "Consultant Physician",
-    "MD Physician",
-    "General Medicine",
+    "CONSULTANT PHYSICIAN",
+    "M.B.B.S , D.N.B",
+    "FAMILY MEDICINE",
     "",
     "Focused on physician-led care with diagnosis and treatment for general medical conditions.",
     image("doctor-1.jpg"),

@@ -72,6 +72,11 @@ export function DoctorsPage() {
               <div className="p-5">
                 <h2 className="font-semibold">{doctor.name}</h2>
                 <p className="text-sm text-brand">{doctor.specialty}</p>
+                {doctor.specialization ? (
+                  <p className="mt-0.5 text-xs font-medium text-foreground/80">
+                    {doctor.specialization}
+                  </p>
+                ) : null}
                 <p className="mt-0.5 text-xs text-muted-foreground">{doctor.role}</p>
                 {doctor.bio ? (
                   <p className="mt-3 text-sm text-foreground/75">{doctor.bio}</p>

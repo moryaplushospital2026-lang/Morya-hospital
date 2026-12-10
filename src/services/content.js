@@ -72,6 +72,7 @@ export function mapDoctor(item) {
     ...item,
     name: item.name,
     specialty: item.qualification || item.specialty || item.specialization,
+    specialization: item.specialization,
     role: item.designation || item.role,
     bio: item.description || item.bio,
     image: assetUrl(item.photo),

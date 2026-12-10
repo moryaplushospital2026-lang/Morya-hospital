@@ -322,8 +322,9 @@ export const facilities = [
 export const doctors = [
   {
     name: "Dr. Harshad Hon",
-    specialty: "MD Physician",
-    role: "Consultant Physician",
+    specialty: "M.B.B.S , D.N.B",
+    specialization: "FAMILY MEDICINE",
+    role: "CONSULTANT PHYSICIAN",
     img: "doctor-harshad-hon",
     bio: "Focused on physician-led care with diagnosis and treatment for general medical conditions.",
   },

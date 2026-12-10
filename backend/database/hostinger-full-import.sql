@@ -119,7 +119,7 @@ ON DUPLICATE KEY UPDATE image = VALUES(image), description = VALUES(description)
 
 
 INSERT INTO doctors (name, designation, qualification, specialization, experience, description, photo, status) VALUES
-('Dr. Harshad Hon', 'Consultant Physician', 'MD Physician', 'General Medicine', NULL, 'Focused on physician-led care with diagnosis and treatment for general medical conditions.', '/uploads/seed/images/doctor-1.jpg', 'Active'),
+('Dr. Harshad Hon', 'CONSULTANT PHYSICIAN', 'M.B.B.S , D.N.B', 'FAMILY MEDICINE', NULL, 'Focused on physician-led care with diagnosis and treatment for general medical conditions.', '/uploads/seed/images/doctor-1.jpg', 'Active'),
 ('Dr. Pratik Memane', 'Consultant Pediatrician', 'MBBS, Pediatrician', 'Paediatrics', NULL, 'Dedicated to child health, routine paediatric care, and age-specific medical guidance.', '/uploads/seed/images/doctor-3.jpg', 'Active'),
 ('Dr. Priyanka Memane', 'Consultant Gynaecologist', 'Gynaecologist', 'Gynaecology', NULL, 'Supports women''s health with gynaecology consultation and treatment planning.', '/uploads/seed/images/doctor-4.jpg', 'Active'),
 ('Dr. Ameya Thakur', 'Laparoscopic Surgeon', 'Lap. Surgeon', 'General Surgery', NULL, 'Offers minimally invasive surgical care with a focus on safe and effective recovery.', '/uploads/seed/images/doctor-1.jpg', 'Active'),
